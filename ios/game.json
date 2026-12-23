@@ -1,0 +1,38 @@
+{
+  "background": "#eaf8ff",
+  "darkBackground": false,
+  "audio": "ambient",
+  "edgeToEdge": true,
+  "keepAwake": false,
+  "enlargeOnPad": false,
+  "web": {
+    "root": ".",
+    "include": [
+      "index.html",
+      "manifest.webmanifest",
+      "privacy.html",
+      "*.css",
+      "css/**",
+      "js/**",
+      "icons/**",
+      "fonts/**",
+      "img/**",
+      "audio/**",
+      "sound/**"
+    ],
+    "replace": [
+      [
+        "It has no permission to use the internet and makes no network requests",
+        "It makes no network requests"
+      ],
+      [
+        "<div class=\"where\" id=\"where\"></div>\n  </div>",
+        "<div class=\"where\" id=\"where\"></div>\n  </div>\n  <p style=\"text-align:center;margin:14px 0 0;font-size:.85rem\"><a href=\"privacy.html\" style=\"color:inherit\">Privacy policy</a></p>"
+      ],
+      [
+        "<a href=\"mailto:taugustincst@gmail.com\">taugustincst@gmail.com</a>",
+        "taugustincst@gmail.com"
+      ]
+    ]
+  }
+}

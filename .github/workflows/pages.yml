@@ -35,6 +35,9 @@ jobs:
         run: |
           mkdir -p _site/img
           cp site/index.html site/sw.js privacy.html _site/
+          # The App Store edition has its own privacy page: Apple sells it, not Google.
+          node tools/ios-web.cjs
+          cp ios/www/privacy.html _site/privacy-ios.html
           cp store/*.png _site/img/
           cp icons/icon-192.png icons/icon-512.png _site/img/
           touch _site/.nojekyll
