@@ -133,6 +133,8 @@ jobs:
       - name: Check the build Apple would get
         run: |
           set -o pipefail
+          # The game is still playing in the simulator, and would slow the build down.
+          xcrun simctl shutdown "$SIM" || true
           xcodebuild archive -project ios/Game.xcodeproj -scheme Game -destination 'generic/platform=iOS' \
             -archivePath build/Game.xcarchive CODE_SIGNING_ALLOWED=NO 2>&1 | tail -5
           test -f build/Game.xcarchive/Products/Applications/Game.app/www/index.html
