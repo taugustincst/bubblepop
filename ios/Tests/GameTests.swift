@@ -9,7 +9,10 @@ final class GameTests: XCTestCase {
     private func game() async throws -> GameViewController {
         let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
         let screen = try XCTUnwrap(scenes.first?.windows.first?.rootViewController as? GameViewController)
-        try await wait("the page to load") { screen.ready }
+        // The first launch on a simulator that has just started can take over half a minute.
+        let start = Date()
+        try await wait("the page to load", seconds: 120) { screen.ready }
+        print("GAME_LOADED after \(Int(Date().timeIntervalSince(start))) s")
         return screen
     }
 
